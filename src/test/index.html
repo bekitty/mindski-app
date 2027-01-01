@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>你是哪种滑手？</title>
+<meta name="description" content="8 道题，看看你滑雪爱犯什么毛病">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MindSki">
+<meta property="og:title" content="你是哪种滑手？"><meta property="og:description" content="8 道题，看看你滑雪爱犯什么毛病">
+<meta property="og:url" content="https://mindski.pro/test/"><meta property="og:image" content="https://mindski.pro/share/test.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e2e5f0">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="../share/icon-180.png"><link rel="manifest" href="../manifest.json"><meta name="apple-mobile-web-app-title" content="MindSki"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+@font-face{font-family:Head;src:url(fonts/head.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Text;src:url(fonts/text.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#0a1222;--soft:#4a5673;--snow:#e2e5f0;--hot:#ff6a45;--head:Head,"PingFang SC",sans-serif;--ease:cubic-bezier(.2,.75,.25,1)}
+*{box-sizing:border-box}html{background:var(--snow);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 16px/1.65 Text,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{background:none;border:0;padding:0;cursor:pointer;min-height:44px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}h1:focus,h2:focus{outline:0}
+h1,h2,h3,p{margin:0}h1,h2{font-family:var(--head);font-weight:400;line-height:1.12;text-wrap:balance}
+.top{position:absolute;z-index:2;inset:0 0 auto;padding:max(14px,env(safe-area-inset-top)) 20px 0;display:flex;align-items:center;justify-content:space-between;min-height:58px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;text-decoration:none;min-height:44px}.brand svg{width:27px;height:27px}
+.go{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:16px;background:var(--ink);color:#fff;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s}.go:active,#opts button:active{transform:scale(.98)}
+.in>*{animation:in .45s var(--ease) backwards}.in>:nth-child(2){animation-delay:.05s}.in>:nth-child(3){animation-delay:.1s}.in>:nth-child(n+4){animation-delay:.15s}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+/* 首页：字和人各占一块，任何宽高都不重叠。竖屏上下排，横屏左右排；图的边缘淡进雪地颜色 */
+#intro{position:relative;min-height:100vh;height:100svh;min-height:min(100svh,440px);background:#cfcdd9;display:grid;grid-template:auto minmax(170px,1fr) auto/minmax(0,1fr);overflow:hidden}
+#intro .say{padding:max(74px,calc(env(safe-area-inset-top) + 66px)) 22px 0}#intro h1{font-size:min(17.5vw,15svh,120px);line-height:1.04;margin-left:-.04em}html[lang=en] #intro h1{font-size:min(12.5vw,11svh,100px)}#intro .say p:last-child{margin-top:12px;font-size:17px;color:#38435e}
+#from{display:inline-block;margin-bottom:12px;padding:3px 12px;border-radius:8px;background:var(--hot);font-weight:700;font-size:15px}
+#pic{container-type:size;min-height:0;overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 12%,#000 90%,#0000);mask:linear-gradient(#0000,#000 12%,#000 90%,#0000)}#hero{display:block;width:100%;width:min(100cqw,155cqh);margin:auto;height:100%;-webkit-mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000);mask:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000);object-fit:cover;object-position:48% 94%}
+#intro .go{max-width:480px;margin:4px 20px max(20px,env(safe-area-inset-bottom))}
+@media(min-aspect-ratio:5/4){#intro{--x:clamp(28px,6vw,110px);--h:100svh;grid-template:1fr auto auto 1.15fr/minmax(0,43fr) minmax(0,57fr)}#intro .top{padding-left:var(--x)}#intro .say{grid-area:2/1;position:relative;z-index:1;padding:0 0 0 var(--x)}#intro .go{grid-area:3/1;position:relative;z-index:1;justify-self:start;margin:clamp(18px,4.5svh,40px) 0 0 var(--x);min-width:180px}
+/* 横屏的图左边多一截空雪地，垫在字下面；人始终在右边 */
+#pic{container-type:normal;position:absolute;inset:0;overflow:hidden;-webkit-mask:none;mask:none}#hero{position:absolute;bottom:0;right:calc(-1*clamp(var(--h)*.08,var(--h)*1.11 - 58vw,var(--h)*.42));width:auto;max-width:none;height:var(--h);aspect-ratio:7/4;-webkit-mask:linear-gradient(90deg,#0000,#000 16%);mask:linear-gradient(90deg,#0000,#000 16%)}
+#intro h1{font-size:min(8.6vw,19svh,168px)}html[lang=en] #intro h1{font-size:min(6vw,15svh,120px)}#intro .say p:last-child{font-size:clamp(17px,1.5vw,22px)}}
+@media(min-aspect-ratio:5/4) and (max-height:480px){#intro{grid-template-rows:74px auto auto 1fr}#intro h1{font-size:min(8.6vw,17svh)}}
+#ask{min-height:100vh;min-height:100svh;padding:70px 20px 24px;max-width:600px;margin:auto;display:flex;flex-direction:column}
+#ask .top{max-width:600px;margin:auto}#run{display:block;width:100%;height:46px;overflow:visible}#run path{fill:none;stroke-linecap:round;stroke-width:5}#run .way{stroke:#c3cadd}#run .done{stroke:var(--hot);transition:stroke-dashoffset .5s var(--ease)}#run circle{fill:var(--ink);stroke:var(--snow);stroke-width:4;transition:.5s var(--ease)}
+#ask h2{font-size:clamp(32px,9vw,44px);margin:20px 0 22px}#opts{display:grid;gap:10px;margin-top:auto;margin-bottom:auto}
+#opts button{text-align:left;padding:13px 18px;min-height:62px;border-radius:16px;background:#fff;font-size:17px;line-height:1.4;font-weight:500;transition:background .15s,color .15s,transform .15s}#opts button.on{background:var(--ink);color:#fff}
+/* 有五个选项的题，矮屏上收紧一点，不用滚动 */
+@media(max-height:700px){#ask{padding-top:62px;padding-bottom:14px}#ask h2{font-size:clamp(28px,8vw,40px);margin:12px 0 14px}#opts{gap:8px}#opts button{padding:9px 16px;min-height:52px}}
+#end{padding:calc(max(14px,env(safe-area-inset-top)) + 52px) 16px 112px;max-width:1080px;margin:auto}#end .top{max-width:1080px;margin:auto}
+#card{display:block;width:100%;max-width:min(430px,calc((100svh - 164px)*.6585));margin:auto;aspect-ratio:1080/1640;border-radius:18px;background:#d8dcea;box-shadow:0 20px 50px -18px #1a2a5c66;-webkit-touch-callout:default}#card.sq{aspect-ratio:3/4}
+/* 隐藏款：金光晕，一道反光慢慢扫过。只在网页上动，存下来的图是静止的 */
+#foil{position:relative;width:100%;max-width:min(430px,calc((100svh - 164px)*.6585));margin:auto;border-radius:18px}#foil.rare{box-shadow:0 0 0 1px #ffe9a3,0 0 44px 4px #e2aa3e8c}#foil.rare::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,#fff0 40%,#fff6d066 47%,#ffffffb0 50%,#fff6d066 53%,#fff0 60%) 130% 0/280% 100% no-repeat;animation:foil 4.5s 1s var(--ease) infinite backwards}@keyframes foil{0%{background-position:130% 0}45%,to{background-position:-40% 0}}
+.pick{display:flex;justify-content:center;gap:4px;width:max-content;margin:26px auto 6px;padding:4px;border-radius:14px;background:#cfd5e5}.pick button{padding:0 16px;min-height:40px;border-radius:11px;font-size:15px;color:var(--soft)}.pick [aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700}
+#tip{text-align:center;font-size:14px;color:var(--soft)}
+.read{margin-top:34px;padding:0 6px}.read h3{font-size:17px;font-weight:700;margin-top:24px}.read h3:first-child{margin-top:0}.read p{text-wrap:pretty;margin-top:5px;max-width:34em}.read .see{margin-top:26px;background:#fff;color:var(--ink)}.read .again{margin-top:10px;text-decoration:underline;text-underline-offset:4px}.read #fbq{margin-left:24px}
+.bar{position:fixed;z-index:3;inset:auto 0 0;padding:12px 16px max(14px,env(safe-area-inset-bottom));display:flex;gap:10px;background:linear-gradient(#e2e5f000,#e2e5f0 34%)}.bar .go{flex:1}.bar .link{flex:none;background:#fff;color:var(--ink)}
+#sheet{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom));border:0;background:#0a1222f2;color:#fff;text-align:center}#sheet[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}#sheet::backdrop{background:none}#sheetT{font-weight:700;font-size:19px}#big{min-height:0;max-width:100%;flex:0 1 auto;object-fit:contain;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}#url{max-width:100%;padding:14px 18px;border-radius:14px;background:#fff;color:var(--ink);font-size:17px;word-break:break-all;-webkit-user-select:all;user-select:all}#close{padding:0 26px;border-radius:14px;background:#ffffff24;font-weight:700;flex:none}
+@media(min-width:900px){.top{padding:20px 32px 0}#ask{padding-top:110px;padding-bottom:60px}
+#end{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:0 72px;padding:96px 32px 48px;align-items:start}#end .read{grid-column:2;grid-row:1/5;margin:0;align-self:center}#card,#foil{max-width:min(430px,calc((100svh - 290px)*.6585))}.bar{position:static;padding:12px 0 0;background:none;justify-content:center}.bar .go{flex:none;min-width:150px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 100 100"><g fill="none" stroke-linecap="round" stroke-width="10"><path stroke="currentColor" d="M36 13H63.2A8.75 8.75 0 0 1 63.2 30.5H21.8A8.75 8.75 0 0 0 21.8 48H83.2A8.75 8.75 0 0 1 83.2 65.5H22.8A8.75 8.75 0 0 0 22.8 83H50"/><path stroke="#ff6a45" d="M50 83H66C76 83 82 87 88 94"/></g></symbol></svg>
+<main>
+<section id="intro">
+  <div class="top"><a class="brand" href="../"><svg aria-hidden="true"><use href="#mark"/></svg>MindSki</a><button id="lang"></button></div>
+  <div class="say in"><p id="from" hidden></p><h1 id="title"></h1><p id="sub"></p></div>
+  <div id="pic"><picture><source media="(min-aspect-ratio:5/4)" srcset="art/herowide.jpg"><img id="hero" src="art/hero.jpg" alt=""></picture></div>
+  <button class="go" id="start"></button>
+</section>
+<section id="ask" hidden>
+  <div class="top"><button id="back"></button><span id="num"></span></div>
+  <svg id="run" viewBox="0 0 700 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <h2 id="q" tabindex="-1"></h2><div id="opts"></div>
+</section>
+<section id="end" hidden>
+  <div class="top"><a class="brand" href="../"><svg aria-hidden="true"><use href="#mark"/></svg>MindSki</a></div>
+  <div id="foil"><img id="card" alt=""></div>
+  <div class="pick" role="group"><button data-k="wx"></button><button data-k="sq"></button></div>
+  <p id="tip" role="status"></p>
+  <div class="bar"><button class="go" id="save"></button><button class="go link" id="copy"></button></div>
+  <div class="read"><h3 id="whyT"></h3><p id="why"></p><h3 id="fixT"></h3><p id="fix"></p><a class="go see" id="see"></a><button class="again" id="again"></button><button class="again" id="fbq" data-fb></button></div>
+</section>
+<dialog id="sheet" aria-labelledby="sheetT"><p id="sheetT"></p><img id="big" alt=""><p id="url"></p><button id="close"></button></dialog>
+</main>
+<script src="../stats.js"></script>
+<script src="quiz.js"></script>
+<script src="page.js"></script>
+<script src="../feedback.js"></script>
+</body>
+</html>

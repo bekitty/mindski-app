@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>MindSki 收到的反馈</title><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e2e5f0;color:#0a1222;font:16px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}main{max-width:720px;margin:auto;padding:28px 18px 60px}h1{margin:0 0 18px;font-size:26px;line-height:1.3}[hidden]{display:none!important}
+button,input{font:inherit;min-height:46px;border:0;border-radius:12px;padding:0 18px;color:inherit}button{cursor:pointer;background:#fff}button.go{background:#0a1222;color:#fff;font-weight:700}input{width:100%;background:#fff;margin-bottom:10px}:focus-visible{outline:3px solid #ff6a45;outline-offset:2px}
+.hd{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}article{background:#fff;border-radius:16px;padding:14px 18px 8px;margin-bottom:12px}article p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}article .c{margin-top:8px;font-size:15px;font-weight:700}article footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;font-size:13px;line-height:1.5;color:#55617d}article b{color:#b3260a}article button{flex:none;padding:0 8px;font-size:13px;color:#55617d}#msg{margin:12px 0}
+</style></head><body><main><h1>收到的反馈</h1><p id="board" hidden></p><p id="learned" hidden></p>
+<details id="sky" hidden><summary>满天飞排行榜</summary><div></div></details>
+<form id="in"><input id="key" type="password" placeholder="口令" aria-label="口令" autocomplete="current-password"><button class="go">查看</button></form>
+<div class="hd" id="tools" hidden><button id="copy">复制这些</button><button id="re">刷新</button><button id="out">退出</button></div>
+<p id="msg" role="status"></p><div id="list"></div><button id="more" hidden>再看更早的</button></main>
+<script>
+const $ = id => document.getElementById(id), KIND = { unclear: '没看懂', wrong: '动作不对', broken: '出故障', more: '想看更多' }, ERR = { 401: '口令不对', 503: '口令还没在后台设置好，或者少于 16 位' };
+let key = '', rows = [], cursor = null; try { key = localStorage.getItem('mindski-inbox') || ''; } catch (e) { }
+const api = (query, method = 'GET') => fetch('/api/feedback' + query, { method, headers: { authorization: 'Bearer ' + key } });
+const time = t => new Date(t).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+const meta = r => [time(r.at), r.where, r.device, r.country, r.lang].filter(Boolean).join('，');
+function card(r) {
+  const a = el('article', ''), f = el('footer', ''), s = el('span', ''), x = el('button', '删除'); if (KIND[r.kind]) s.append(el('b', KIND[r.kind]), ' '); s.append(meta(r)); f.append(s, x); a.append(el('p', r.text)); if (r.contact) a.append(el('div', '联系：' + r.contact, 'c')); a.append(f);
+  x.onclick = async () => { if (x.textContent === '删除') { x.textContent = '再点一次删掉'; setTimeout(() => x.textContent = '删除', 3000); return; } const q = await api('?id=' + r.id, 'DELETE').catch(() => 0); if (q.ok) { rows = rows.filter(y => y !== r); a.remove(); $('msg').textContent = `${rows.length} 条`; } else $('msg').textContent = '没删掉，再试一次'; }; return a;
+}
+async function load(first) {
+  $('msg').textContent = '正在读取'; const r = await api(!first && cursor ? '?cursor=' + encodeURIComponent(cursor) : '').catch(() => ({ status: 0 }));
+  if (!r.ok) { $('msg').textContent = ERR[r.status] || '没读到，过一会儿再试'; if (r.status === 401) leave(); return; }
+  const d = await r.json(); if (first) { rows = []; $('list').textContent = ''; } rows.push(...d.rows); cursor = d.cursor; $('list').append(...d.rows.map(card)); $('in').hidden = true; $('tools').hidden = false; $('more').hidden = !cursor;
+  sky(); try { localStorage.setItem('mindski-inbox', key); } catch (e) { } $('msg').textContent = rows.length ? `${rows.length} 条${cursor ? '，还有更早的' : ''}` : '还没有人留言';
+}
+// 满天飞排行榜：名字不合适、分数不像真的，在这里拿掉，这个人以后也上不了榜
+async function sky() {
+  const r = await fetch('/api/sky', { headers: { authorization: 'Bearer ' + key } }).catch(() => 0), d = r.ok && await r.json(); if (!d?.all?.every(x => x.id)) return; const box = $('sky').lastElementChild; box.textContent = '';
+  for (const [name, list] of [['本周', d.week], ['历史', d.all]]) { box.append(el('p', list.length ? name : name + '：还没有人')); list.forEach((x, i) => { const a = el('article', ''), f = el('footer', ''), b = el('button', '拿掉'); f.append(el('span', `${i + 1}. ${x.flag} ${x.name}，${x.score} 分，${x.height} 米`), b); a.append(f); box.append(a); b.onclick = async () => { if (b.textContent === '拿掉') { b.textContent = '再点一次，以后也不收'; setTimeout(() => b.textContent = '拿掉', 3000); return; } const q = await fetch('/api/sky?id=' + x.id, { method: 'DELETE', headers: { authorization: 'Bearer ' + key } }).catch(() => 0); if (q.ok) sky(); else b.textContent = '没拿掉，再试一次'; }; }); }
+  $('sky').hidden = false;
+}
+function leave() { $('sky').hidden = true; key = ''; rows = []; try { localStorage.removeItem('mindski-inbox'); } catch (e) { } $('list').textContent = ''; $('in').hidden = false; $('tools').hidden = $('more').hidden = true; }
+$('in').onsubmit = e => { e.preventDefault(); key = $('key').value.trim(); $('key').value = ''; if (key) load(true); }; $('more').onclick = () => load(); $('re').onclick = () => load(true); $('out').onclick = () => { leave(); $('msg').textContent = ''; };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(rows.map(r => `[${KIND[r.kind] || '其他'}] ${r.text}\n${meta(r)}${r.contact ? '\n联系：' + r.contact : ''}`).join('\n\n')); $('msg').textContent = '复制好了'; } catch (e) { $('msg').textContent = '没复制成功'; } };
+if (key) load(true);
+fetch('/api/board').then(r => r.ok && r.json()).then(d => { if (d?.people >= 0) { $('board').textContent = `我要单板：${d.people} 人，一共点了 ${d.taps} 次`; $('board').hidden = false; } }).catch(() => { });
+const MOVES = []; // 动作名，打包时填进来
+fetch('/api/learned').then(r => r.ok && r.json()).then(d => { if (d?.people >= 0) { const rows = MOVES.map((m, i) => [m, d.counts[i] || 0]).filter(x => x[1]).sort((a, b) => b[1] - a[1]); $('learned').textContent = `练会了打卡：${d.people} 人` + (rows.length ? '。' + rows.map(x => x.join(' ')).join('，') : ''); $('learned').hidden = false; } }).catch(() => { });
+</script></body></html>

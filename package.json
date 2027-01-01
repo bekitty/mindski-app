@@ -1,0 +1,18 @@
+{
+  "name": "mindski",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build-site.mjs",
+    "check": "node tests/static.mjs && node tests/motion.cjs && node tests/contact.cjs && node tests/hops.cjs",
+    "check:browser": "node tests/browser.mjs && node tests/pairs.mjs && node tests/home.mjs && node tests/quiz.mjs && node tests/feedback.mjs && node tests/board.mjs && node tests/sky.mjs && node tests/share.mjs && node tests/english.mjs && node tests/learned.mjs && node tests/stats.mjs && node tests/webgl1.mjs && node tests/retry.mjs",
+    "test": "npm run build && npm run check && npm run check:browser"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  },
+  "dependencies": {
+    "@edgeone/pages-blob": "0.0.21",
+    "posthog-js": "1.467.14"
+  }
+}
