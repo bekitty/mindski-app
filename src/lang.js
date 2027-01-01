@@ -66,6 +66,7 @@ const EN = {
   '查看进阶路线图': 'See the roadmap', '这一课': 'This lesson', '刚才看到': 'You were on', '制作中': 'In progress',
   '外侧': 'Outside', '内侧': 'Inside', '左脚': 'Left foot', '右脚': 'Right foot', '重心': 'Center of mass', '重力': 'Gravity', '髋': 'Hip', '膝': 'Knee', '踝': 'Ankle', '左': 'Left ', '右': 'Right ',
   '对比': 'Compare', '只看错误': 'Mistake', '只看正确': 'Correct', '怎么改': 'How to fix it', '双腿总负荷（体重的倍数）': 'total load on both legs, × body weight', '压力在外侧板': 'on the outside ski', '压力在左脚': 'on the left foot',
+  'MindSki 已开源，': 'MindSki is open source. ', '去 GitHub 看': 'See it on GitHub',
   '课程内容还没经教练审核。肌肉和受力是示意，不是实测。人体模型：': 'Lessons are not yet reviewed by an instructor. Muscles and forces are illustrations, not measurements. Body model: ', '，源自 BodyParts3D © DBCLS，': ', from BodyParts3D © DBCLS, ', '，已简化、重新网格化并绑定动作。': ', simplified, remeshed and rigged for motion.',
   // 章节与肌肉
   '整体动作': 'Overview', '从哪开始': 'Where it starts', '骨骼堆叠': 'Stacking', '受力路径': 'Force path', '肌肉发力': 'Muscles at work', '常见错误': 'Common mistakes', '上雪练习': 'On-snow drills',

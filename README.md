@@ -1,10 +1,10 @@
 # MindSki
 
-双板和单板滑雪 3D 教学网站，正式地址 mindski.pro。
+双板和单板滑雪 3D 教学。[English](README.en.md)
 
-[English](README.en.md)
+### 👉 直接打开就能用：[mindski.pro](https://mindski.pro)
 
-![MindSki](src/share/cover.jpg)
+[![MindSki](src/share/cover.jpg)](https://mindski.pro)
 
 双板从犁式到卡宾、蘑菇、粉雪，单板从单脚滑行到刻滑，每个动作都能转着看：哪块肌肉用力，力踩在哪里，常见错误怎么改。中英文都有，手机和电脑都能用。
 

@@ -1,6 +1,10 @@
 # MindSki
 
-Learn skiing and snowboarding in 3D: [mindski.pro](https://mindski.pro). [中文](README.md)
+Learn skiing and snowboarding in 3D. [中文](README.md)
+
+### 👉 Try it now: [mindski.pro](https://mindski.pro/en/)
+
+[![MindSki](src/share/cover-en.jpg)](https://mindski.pro/en/)
 
 Ski lessons run from the wedge to carving, moguls and powder. Snowboard lessons run from one-foot gliding to carving and moguls, plus Skytime, a small jumping game. Turn the rider around and see which muscles work, where the pressure goes, and how to fix common mistakes. Works in Chinese and English, on phones and computers.
 
