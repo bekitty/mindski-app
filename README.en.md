@@ -18,7 +18,7 @@ npx serve dist
 
 No accounts or keys are needed. The feedback box, the counters and the Skytime leaderboard only work when deployed to EdgeOne. Analytics only run on mindski.pro, so your own copy sends us nothing.
 
-`src/` holds the site, `tools/` the build scripts and `tests/` the checks. The [Chinese README](README.md) has the full developer notes. Issues and pull requests in English are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+`src/` holds the site, `tools/` the build scripts and `tests/` the checks. The [Chinese README](README.md) has the full developer notes. mindski.pro is not deployed from this repository; maintainers carry merged changes over to the site. Issues and pull requests in English are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

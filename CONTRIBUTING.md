@@ -6,7 +6,7 @@ English is welcome in issues and pull requests.
 - 改代码：从 `main` 开分支，一次只做一件事，跑过 `npm install` 和 `npm test` 再开 PR。改了画面，请附截图。
 - 想改 3D 动作：先开 issue 说一声。网站有人在用，动作要对照资料看过才改。
 - 新增图片、字体、模型或文字：写明来源和许可，只收能自由再分发的。
-- 合并进 `main` 会自动上线，所以由维护者合并。
+- 由维护者合并。mindski.pro 不从这个仓库直接发布，收下的改动由维护者再放到网站上。
 
 提交内容就表示你同意：代码按 MIT、课程和图片按 CC BY 4.0 公开。
 
